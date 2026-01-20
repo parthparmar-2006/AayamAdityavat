@@ -1,0 +1,268 @@
+/* ===================================
+   HOLOGRAPHIC ENHANCEMENT LAYER
+   Add this after main.css for premium effects
+   =================================== */
+
+/* Holographic gradient text effect for titles */
+.hero-title,
+.section-title,
+h1, h2 {
+    position: relative;
+}
+
+/* Add shimmering effect to event cards */
+.event-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(236, 72, 153, 0.1) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Holographic border effect */
+.event-card:hover {
+    border-image: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4) 1;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.1),
+        0 0 30px rgba(236, 72, 153, 0.2),
+        0 0 60px rgba(139, 92, 246, 0.1) inset;
+}
+
+/* Neon glow on buttons */
+.hero-cta,
+.event-link,
+.btn-register,
+.btn-submit {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta::before,
+.event-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.hero-cta:hover::before,
+.event-link:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Iridescent badge effect */
+.event-badge {
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Metallic shine effect on hover */
+.contact-info-item,
+.message-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-info-item::after,
+.message-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.contact-info-item:hover::after,
+.message-card:hover::after {
+    left: 100%;
+}
+
+/* Holographic grid background */
+.events-section::before,
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(236, 72, 153, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236, 72, 153, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Neon text glow on hover */
+.nav-link:hover,
+.footer-section a:hover {
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+/* Prismatic light effect */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse 40% 30% at 30% 40%, rgba(236, 72, 153, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 70% 60%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 35% at 50% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    animation: prismShift 10s ease-in-out infinite;
+}
+
+@keyframes prismShift {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Holographic input focus */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #ec4899 !important;
+    box-shadow: 
+        0 0 0 3px rgba(236, 72, 153, 0.1),
+        0 0 20px rgba(236, 72, 153, 0.2),
+        0 0 40px rgba(139, 92, 246, 0.1) !important;
+}
+
+/* Glowing icon effect */
+.contact-icon,
+.stat-icon {
+    box-shadow: 
+        0 0 30px rgba(236, 72, 153, 0.4),
+        0 0 60px rgba(139, 92, 246, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Cyber grid on footer */
+.footer {
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent,
+        #ec4899,
+        #8b5cf6,
+        #06b6d4,
+        transparent
+    );
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Holographic notification */
+.notification {
+    border: 1px solid rgba(236, 72, 153, 0.3);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(236, 72, 153, 0.3),
+        0 0 60px rgba(139, 92, 246, 0.1) inset;
+    backdrop-filter: blur(20px);
+}
+
+/* Animated gradient background for hero */
+.hero {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0d2e 50%, #0f051d 100%);
+    position: relative;
+}
+
+.hero .hero-overlay {
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(10, 10, 15, 0.5) 100%
+    );
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0f;
+    border-left: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ec4899 0%, #8b5cf6 100%);
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f472b6 0%, #a78bfa 100%);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.7);
+}
+
+/* Selection styling */
+::selection {
+    background: rgba(236, 72, 153, 0.3);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+::-moz-selection {
+    background: rgba(236, 72, 153, 0.3);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}

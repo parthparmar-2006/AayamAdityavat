@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventHub</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/crystalline.css">
+    <link rel="stylesheet" href="css/event-detail-new.css">
+</head>
+<body class="with-webgl-bg">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>
+                    <span class="logo-bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    EventHub
+                </h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Event Hero -->
+    <section class="event-hero" id="event-hero">
+        <div class="event-hero-content">
+            <div class="container">
+                <div class="hero-badge" id="event-category">
+                    <span>Technology</span>
+                </div>
+                <h1 class="event-hero-title" id="event-title">Tech Innovation Summit 2026</h1>
+                <div class="event-hero-meta">
+                    <span id="event-date">March 15-17, 2026</span>
+                    <span id="event-location">Silicon Valley, CA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="event-details-section">
+        <div class="container">
+            <div class="event-details-grid">
+                <div class="event-main-content">
+                    <div class="event-description-card">
+                        <h2>About This Event</h2>
+                        <p id="event-full-description">
+                            Join us for an incredible journey into the future of technology at the Tech Innovation Summit 2026. This three-day conference brings together visionaries, innovators, and industry leaders to explore cutting-edge advancements in AI, machine learning, blockchain, and emerging technologies.
+                        </p>
+                        <p>
+                            Experience keynote speeches from tech giants, participate in hands-on workshops, and network with professionals who are shaping the digital landscape. Whether you're a startup founder, developer, or tech enthusiast, this event offers invaluable insights and connections.
+                        </p>
+                    </div>
+
+                    <div class="event-highlights-card">
+                        <h2>Event Highlights</h2>
+                        <ul class="highlights-list" id="event-highlights">
+                            <li>Keynote speeches from industry leaders</li>
+                            <li>Interactive workshops and masterclasses</li>
+                            <li>Networking sessions with professionals</li>
+                            <li>Product demonstrations and exhibitions</li>
+                            <li>Panel discussions on emerging trends</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-schedule-card">
+                        <h2>Schedule</h2>
+                        <div class="schedule-timeline" id="event-schedule">
+                            <div class="schedule-item">
+                                <div class="schedule-time">Day 1 - 9:00 AM</div>
+                                <div class="schedule-content">
+                                    <h4>Opening Ceremony & Keynote</h4>
+                                    <p>Welcome address and keynote speech on AI innovations</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">Day 1 - 2:00 PM</div>
+                                <div class="schedule-content">
+                                    <h4>Workshop Sessions</h4>
+                                    <p>Hands-on workshops on various tech topics</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">Day 2 - 10:00 AM</div>
+                                <div class="schedule-content">
+                                    <h4>Panel Discussions</h4>
+                                    <p>Expert panels on blockchain and Web3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-sidebar">
+                    <div class="event-info-card">
+                        <h3>Event Information</h3>
+                        <div class="info-item">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                            </svg>
+                            <div>
+                                <strong>Date</strong>
+                                <p id="sidebar-date">March 15-17, 2026</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z"/>
+                                <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                            </svg>
+                            <div>
+                                <strong>Location</strong>
+                                <p id="sidebar-location">Silicon Valley, CA</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                            </svg>
+                            <div>
+                                <strong>Capacity</strong>
+                                <p id="sidebar-capacity">500 Attendees</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718H4zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73l.348.086z"/>
+                            </svg>
+                            <div>
+                                <strong>Price</strong>
+                                <p id="sidebar-price">$299</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section" id="registration">
+        <div class="container">
+            <div class="registration-header">
+                <h2>Register for This Event</h2>
+                <p>Secure your spot and join us for an unforgettable experience</p>
+            </div>
+
+            <div class="registration-form-container">
+                <form id="registration-form" class="registration-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" name="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company/Organization</label>
+                            <input type="text" id="company" name="company" placeholder="Your Company">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" required rows="3" placeholder="Street Address, City, State, ZIP Code"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dietary">Dietary Restrictions (Optional)</label>
+                        <input type="text" id="dietary" name="dietary" placeholder="e.g., Vegetarian, Gluten-free">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Additional Comments (Optional)</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Any special requests or questions?"></textarea>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the terms and conditions and privacy policy</label>
+                    </div>
+
+                    <button type="submit" class="btn-register">
+                        <span class="btn-text">Complete Registration</span>
+                        <span class="btn-loading" style="display: none;">Processing...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Register Button -->
+    <div class="floating-register-btn" id="floatingRegBtn">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+        </svg>
+    </div>
+
+    <!-- Success Notification -->
+    <div class="notification" id="successNotification">
+        <div class="notification-content">
+            <svg class="notification-icon" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+            </svg>
+            <div>
+                <h4>Registration Successful!</h4>
+                <p>A confirmation email has been sent to your inbox.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EventHub</h3>
+                    <p>Creating memorable experiences through exceptional events.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>info@eventhub.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EventHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/webgl-background.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/event-detail.js"></script>
+    <script src="js/form-handler.js"></script>
+</body>
+</html>

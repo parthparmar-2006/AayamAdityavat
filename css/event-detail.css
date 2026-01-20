@@ -1,0 +1,526 @@
+/* ===================================
+   EVENT HERO - Vibrant & Professional
+   =================================== */
+
+.event-hero {
+    position: relative;
+    height: 55vh;
+    min-height: 450px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--gradient-hero);
+    overflow: hidden;
+    margin-top: 70px;
+}
+
+/* Background with subtle overlay */
+.event-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+}
+
+.event-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, 
+        rgba(30, 27, 75, 0.5) 0%, 
+        rgba(49, 46, 129, 0.75) 50%,
+        rgba(76, 29, 149, 0.95) 100%);
+}
+
+.event-hero-content {
+    position: relative;
+    z-index: 10;
+    color: var(--text-on-dark);
+    padding-bottom: var(--spacing-3xl);
+    width: 100%;
+}
+
+.event-hero-content .event-badge {
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.event-hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--color-white);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.event-hero-meta {
+    display: flex;
+    gap: var(--spacing-xl);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.event-hero-meta span::before {
+    content: '•';
+    margin-right: var(--spacing-sm);
+    color: var(--primary-light);
+}
+
+.event-hero-meta span:first-child::before {
+    content: '';
+    margin: 0;
+}
+
+/* ===================================
+   EVENT DETAILS SECTION
+   =================================== */
+
+.event-details-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--gradient-subtle);
+}
+
+.event-details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+.event-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Clean Card Styles */
+.event-description-card,
+.event-highlights-card,
+.event-schedule-card,
+.event-info-card {
+    background: var(--bg-primary);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+}
+
+.event-description-card h2,
+.event-highlights-card h2,
+.event-schedule-card h2,
+.event-info-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.event-description-card p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-sm);
+    font-size: 1rem;
+}
+
+/* Highlights List */
+.highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.highlights-list li {
+    padding-left: var(--spacing-2xl);
+    position: relative;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.9375rem;
+}
+
+.highlights-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-white);
+    background: var(--gradient-primary);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+/* Schedule Timeline */
+.schedule-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.schedule-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding-left: var(--spacing-md);
+    border-left: 3px solid var(--primary-light);
+    position: relative;
+}
+
+.schedule-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 11px;
+    height: 11px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    border: 2px solid var(--bg-primary);
+}
+
+.schedule-time {
+    font-weight: 600;
+    color: var(--primary-color);
+    min-width: 120px;
+    flex-shrink: 0;
+    font-size: 0.875rem;
+}
+
+.schedule-content h4 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.schedule-content p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* ===================================
+   SIDEBAR
+   =================================== */
+
+.event-sidebar {
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+}
+
+.event-info-card {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    border: none;
+}
+
+.event-info-card h3 {
+    color: var(--color-white);
+}
+
+.info-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.info-item strong {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-item p {
+    font-weight: 500;
+    color: var(--color-white);
+    line-height: 1.5;
+}
+
+/* ===================================
+   REGISTRATION SECTION
+   =================================== */
+
+.registration-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--bg-primary);
+}
+
+.registration-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.registration-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.registration-header p {
+    font-size: 1.0625rem;
+    color: var(--text-secondary);
+}
+
+/* Form Container */
+.registration-form-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: var(--bg-primary);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-lg);
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+/* Clean Input Fields */
+.form-group input,
+.form-group textarea {
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-light);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-bg);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Checkbox Styling */
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.form-checkbox input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.form-checkbox label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 400;
+}
+
+/* Register Button */
+.btn-register {
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-register:active {
+    transform: translateY(0);
+}
+
+.btn-register:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===================================
+   FLOATING REGISTER BUTTON
+   =================================== */
+
+.floating-register-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    z-index: 999;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.floating-register-btn:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-xl);
+}
+
+.floating-register-btn svg {
+    color: var(--color-white);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 1024px) {
+    .event-details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .event-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .event-hero {
+        height: 50vh;
+        min-height: 400px;
+    }
+    
+    .event-hero-title {
+        font-size: 2rem;
+    }
+    
+    .event-hero-meta {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .registration-header h2 {
+        font-size: 1.75rem;
+    }
+    
+    .registration-form-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .schedule-item {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .schedule-time {
+        min-width: auto;
+    }
+    
+    .floating-register-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .event-hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .event-description-card,
+    .event-highlights-card,
+    .event-schedule-card,
+    .event-info-card {
+        padding: var(--spacing-md);
+    }
+    
+    .registration-form-container {
+        padding: var(--spacing-md);
+    }
+}

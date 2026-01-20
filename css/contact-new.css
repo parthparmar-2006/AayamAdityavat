@@ -1,0 +1,501 @@
+/* ===================================
+   CONTACT PAGE - Crystalline Dark Theme
+   =================================== */
+
+/* Hero Badge */
+.hero-badge {
+    --poly-roundness: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-md);
+    height: 32px;
+    background: rgba(38, 38, 38, 0.5);
+    border: 1px solid var(--border-medium);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    backdrop-filter: blur(8px);
+    margin-bottom: var(--spacing-lg);
+    clip-path: polygon(
+        var(--poly-roundness) 0,
+        calc(100% - var(--poly-roundness)) 0,
+        100% var(--poly-roundness),
+        100% calc(100% - var(--poly-roundness)),
+        calc(100% - var(--poly-roundness)) 100%,
+        var(--poly-roundness) 100%,
+        0 calc(100% - var(--poly-roundness)),
+        0 var(--poly-roundness)
+    );
+    position: relative;
+}
+
+.hero-badge::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 199, 0, 0.5);
+    margin-right: var(--spacing-xs);
+}
+
+/* ===================================
+   CONTACT HERO - Dark Theme
+   =================================== */
+
+.contact-hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    overflow: hidden;
+    padding-top: 120px;
+    padding-bottom: var(--spacing-2xl);
+}
+
+.contact-hero-overlay {
+    display: none;
+}
+
+.contact-hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: var(--text-primary);
+    padding: var(--spacing-2xl);
+}
+
+.contact-hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.contact-hero-content h1 strong {
+    font-weight: 800;
+}
+
+.contact-hero-content h1 em {
+    font-style: italic;
+    font-weight: 300;
+}
+
+.contact-hero-content p {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ===================================
+   CONTACT SECTION - Dark Theme
+   =================================== */
+
+.contact-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--bg-primary);
+    position: relative;
+}
+
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse 40% 30% at 20% 30%, rgba(255, 199, 0, 0.03) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(245, 158, 11, 0.02) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-2xl);
+    position: relative;
+    z-index: 1;
+}
+
+/* ===================================
+   CONTACT INFORMATION - Crystalline
+   =================================== */
+
+.contact-info h2 {
+    font-size: 1.75rem;
+    font-weight: 300;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.contact-info h2 strong {
+    font-weight: 700;
+}
+
+.contact-intro {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-xl);
+}
+
+.contact-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Crystalline Contact Cards */
+.contact-info-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-medium);
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.contact-info-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.contact-info-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-primary);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-info-item:hover::before {
+    opacity: 1;
+}
+
+.contact-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 199, 0, 0.1);
+    border: 1px solid var(--border-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    transition: all var(--transition-base);
+}
+
+.contact-info-item:hover .contact-icon {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.contact-info-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.contact-info-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.9375rem;
+}
+
+/* Social Links - Crystalline */
+.social-links {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-medium);
+}
+
+.social-links h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.social-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.social-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.social-icon:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* ===================================
+   CONTACT FORM - Crystalline
+   =================================== */
+
+.contact-form-wrapper {
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-form-container {
+    width: 100%;
+    background: var(--bg-card);
+    padding: var(--spacing-2xl);
+    border-radius: 16px;
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-card);
+    position: relative;
+}
+
+.contact-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+.contact-form-container h2 {
+    font-size: 1.75rem;
+    font-weight: 300;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+}
+
+.contact-form-container h2 strong {
+    font-weight: 700;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-group label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Crystalline Input Fields */
+.form-group input,
+.form-group textarea {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--border-medium);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    transition: all var(--transition-base);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-light);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1), var(--shadow-glow);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* Crystalline Submit Button */
+.btn-submit {
+    --poly-roundness: 12px;
+    position: relative;
+    padding: var(--spacing-md) var(--spacing-xl);
+    height: 56px;
+    background: var(--bg-primary);
+    border: 1px solid var(--primary-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    clip-path: polygon(
+        var(--poly-roundness) 0,
+        calc(100% - var(--poly-roundness)) 0,
+        100% 0,
+        100% calc(100% - var(--poly-roundness)),
+        calc(100% - var(--poly-roundness)) 100%,
+        0 100%,
+        0 calc(100% - var(--poly-roundness)),
+        0 var(--poly-roundness)
+    );
+    box-shadow: inset 0 0 30px 0 rgba(235, 184, 0, 0.1);
+}
+
+.btn-submit::before,
+.btn-submit::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.btn-submit::before {
+    top: 4px;
+    left: 4px;
+    transform: rotate(-45deg);
+    transform-origin: top left;
+}
+
+.btn-submit::after {
+    bottom: 4px;
+    right: 4px;
+    transform: rotate(-45deg);
+    transform-origin: bottom right;
+}
+
+.btn-submit:hover {
+    box-shadow: 
+        inset 0 0 30px 0 rgba(235, 184, 0, 0.2),
+        0 0 30px rgba(255, 199, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit svg {
+    color: var(--primary-color);
+    transition: transform var(--transition-fast);
+}
+
+.btn-submit:hover svg {
+    transform: translateX(3px);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-hero {
+        min-height: 40vh;
+        padding-top: 100px;
+    }
+    
+    .contact-hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .contact-hero-content p {
+        font-size: 0.9375rem;
+    }
+    
+    .contact-form-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .contact-info-item {
+        padding: var(--spacing-md);
+    }
+    
+    .social-links {
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .contact-form-container {
+        padding: var(--spacing-md);
+    }
+    
+    .contact-info h2,
+    .contact-form-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    .contact-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .social-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .btn-submit {
+        height: 48px;
+        font-size: 0.8125rem;
+    }
+}
