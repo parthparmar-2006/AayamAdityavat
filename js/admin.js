@@ -150,11 +150,11 @@ async function loadEventOptions() {
     
     // Predefined events list (same as in event-detail.js)
     const predefinedEvents = {
-        1: "Tech Innovation Summit 2026",
-        2: "Summer Beats Music Festival",
-        3: "Gourmet Food & Wine Expo",
-        4: "Contemporary Art Showcase",
-        5: "Global Business Leaders Summit"
+        1: "Dalal Street",
+        2: "Boardroom Crisis",
+        3: "Brewed Perspectives",
+        4: "Paksh–Vipaksh",
+        5: "Battle of the Bids"
     };
     
     // Clear existing options except the first one (All Events)
@@ -167,7 +167,7 @@ async function loadEventOptions() {
     
     allRegistrations.forEach(reg => {
         if (!allEvents[reg.event_id]) {
-            allEvents[reg.event_id] = reg.event_title;
+            allEvents[reg.event_id] = reg.event_name;
         }
     });
     
@@ -219,23 +219,28 @@ function renderRegistrationsTable() {
     const end = start + ITEMS_PER_PAGE;
     const pageData = filteredRegistrations.slice(start, end);
     
-    tbody.innerHTML = pageData.map(reg => `
+    tbody.innerHTML = pageData.map(reg => {
+        const regId = typeof reg.id === 'string' ? reg.id.substring(0, 8) : reg.id;
+        const institution = reg.participant1_institution_type === 'nirma' 
+            ? reg.participant1_nirma_institute 
+            : reg.participant1_external_institution;
+        return `
         <tr>
-            <td>#${reg.id.toString().padStart(4, '0')}</td>
-            <td>${escapeHtml(reg.full_name)}</td>
-            <td>${escapeHtml(reg.email)}</td>
-            <td>${escapeHtml(reg.phone || 'N/A')}</td>
-            <td><span class="event-badge">${escapeHtml(reg.event_title)}</span></td>
-            <td>${escapeHtml(reg.company || 'N/A')}</td>
-            <td>${formatDate(reg.registration_date)}</td>
+            <td title="${reg.id}">#${regId}</td>
+            <td>${escapeHtml(reg.participant1_name)}</td>
+            <td>${escapeHtml(reg.participant1_email)}</td>
+            <td>${escapeHtml(reg.participant1_phone || 'N/A')}</td>
+            <td><span class="event-badge">${escapeHtml(reg.event_name)}</span></td>
+            <td>${escapeHtml(institution || 'N/A')}</td>
+            <td>${formatDate(reg.created_at)}</td>
             <td>
-                <button class="btn-icon" onclick="viewRegistration(${reg.id})" title="View Details">
+                <button class="btn-icon" onclick="viewRegistration('${reg.id}')" title="View Details">
                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
                         <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
                     </svg>
                 </button>
-                <button class="btn-icon btn-delete" onclick="confirmDeleteRegistration(${reg.id})" title="Delete">
+                <button class="btn-icon btn-delete" onclick="confirmDeleteRegistration('${reg.id}')" title="Delete">
                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
                         <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
@@ -243,7 +248,7 @@ function renderRegistrationsTable() {
                 </button>
             </td>
         </tr>
-    `).join('');
+    `}).join('');
     
     renderPagination('registrations', filteredRegistrations.length);
 }
@@ -365,15 +370,16 @@ function applyRegistrationFilters(newFilters = {}) {
     filteredRegistrations = allRegistrations.filter(reg => {
         // Search term filter
         const matchesSearch = !searchTerm || 
-            reg.full_name.toLowerCase().includes(searchTerm) ||
-            reg.email.toLowerCase().includes(searchTerm) ||
-            (reg.company && reg.company.toLowerCase().includes(searchTerm));
+            reg.participant1_name.toLowerCase().includes(searchTerm) ||
+            reg.participant1_email.toLowerCase().includes(searchTerm) ||
+            (reg.participant2_name && reg.participant2_name.toLowerCase().includes(searchTerm)) ||
+            (reg.participant2_email && reg.participant2_email.toLowerCase().includes(searchTerm));
         
         // Event filter
         const matchesEvent = !eventId || reg.event_id == eventId;
         
         // Date range filter
-        const regDate = new Date(reg.registration_date);
+        const regDate = new Date(reg.created_at);
         const matchesStartDate = !startDate || regDate >= new Date(startDate);
         const matchesEndDate = !endDate || regDate <= new Date(endDate);
         
@@ -460,49 +466,132 @@ function viewRegistration(id) {
     const modal = document.getElementById('registrationModal');
     const details = document.getElementById('registrationDetails');
     
+    const regId = typeof registration.id === 'string' ? registration.id.substring(0, 8) : registration.id;
+    
+    // Build participant sections
+    let participantsHtml = '';
+    
+    // Participant 1
+    const p1Institution = registration.participant1_institution_type === 'nirma' 
+        ? registration.participant1_nirma_institute 
+        : registration.participant1_external_institution;
+    participantsHtml += `
+        <div class="participant-details">
+            <h4>Participant 1 (Team Leader)</h4>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Name</label>
+                    <p>${escapeHtml(registration.participant1_name)}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Email</label>
+                    <p>${escapeHtml(registration.participant1_email)}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Phone</label>
+                    <p>${escapeHtml(registration.participant1_phone || 'N/A')}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Institution Type</label>
+                    <p>${registration.participant1_institution_type === 'nirma' ? 'Nirma University' : 'External'}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Institution</label>
+                    <p>${escapeHtml(p1Institution || 'N/A')}</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Participant 2 (if exists)
+    if (registration.participant2_name) {
+        const p2Institution = registration.participant2_institution_type === 'nirma' 
+            ? registration.participant2_nirma_institute 
+            : registration.participant2_external_institution;
+        participantsHtml += `
+            <div class="participant-details">
+                <h4>Participant 2</h4>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Name</label>
+                        <p>${escapeHtml(registration.participant2_name)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Email</label>
+                        <p>${escapeHtml(registration.participant2_email)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Phone</label>
+                        <p>${escapeHtml(registration.participant2_phone || 'N/A')}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Institution Type</label>
+                        <p>${registration.participant2_institution_type === 'nirma' ? 'Nirma University' : 'External'}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Institution</label>
+                        <p>${escapeHtml(p2Institution || 'N/A')}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Participant 3 (if exists)
+    if (registration.participant3_name) {
+        const p3Institution = registration.participant3_institution_type === 'nirma' 
+            ? registration.participant3_nirma_institute 
+            : registration.participant3_external_institution;
+        participantsHtml += `
+            <div class="participant-details">
+                <h4>Participant 3</h4>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Name</label>
+                        <p>${escapeHtml(registration.participant3_name)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Email</label>
+                        <p>${escapeHtml(registration.participant3_email)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Phone</label>
+                        <p>${escapeHtml(registration.participant3_phone || 'N/A')}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Institution Type</label>
+                        <p>${registration.participant3_institution_type === 'nirma' ? 'Nirma University' : 'External'}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Institution</label>
+                        <p>${escapeHtml(p3Institution || 'N/A')}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
     details.innerHTML = `
         <div class="detail-grid">
             <div class="detail-item">
                 <label>Registration ID</label>
-                <p>#${registration.id.toString().padStart(4, '0')}</p>
-            </div>
-            <div class="detail-item">
-                <label>Full Name</label>
-                <p>${escapeHtml(registration.full_name)}</p>
-            </div>
-            <div class="detail-item">
-                <label>Email</label>
-                <p>${escapeHtml(registration.email)}</p>
-            </div>
-            <div class="detail-item">
-                <label>Phone</label>
-                <p>${escapeHtml(registration.phone || 'N/A')}</p>
+                <p title="${registration.id}">#${regId}</p>
             </div>
             <div class="detail-item">
                 <label>Event</label>
-                <p>${escapeHtml(registration.event_title)}</p>
+                <p>${escapeHtml(registration.event_name)}</p>
             </div>
             <div class="detail-item">
-                <label>Company</label>
-                <p>${escapeHtml(registration.company || 'N/A')}</p>
-            </div>
-            <div class="detail-item full-width">
-                <label>Address</label>
-                <p>${escapeHtml(registration.address || 'N/A')}</p>
-            </div>
-            <div class="detail-item full-width">
-                <label>Dietary Restrictions</label>
-                <p>${escapeHtml(registration.dietary_restrictions || 'None')}</p>
-            </div>
-            <div class="detail-item full-width">
-                <label>Comments</label>
-                <p>${escapeHtml(registration.comments || 'No comments')}</p>
+                <label>Team Type</label>
+                <p>${registration.team_type === 'individual' ? 'Individual' : `Team of ${registration.team_size}`}</p>
             </div>
             <div class="detail-item">
                 <label>Registration Date</label>
-                <p>${formatDate(registration.registration_date)}</p>
+                <p>${formatDate(registration.created_at)}</p>
             </div>
         </div>
+        <hr style="margin: 1rem 0; border-color: var(--border-light);">
+        ${participantsHtml}
     `;
     
     document.getElementById('deleteRegistrationBtn').onclick = () => confirmDeleteRegistration(id);
@@ -547,15 +636,28 @@ async function confirmDeleteRegistration(id) {
 document.getElementById('exportRegistrations')?.addEventListener('click', () => {
     exportToCSV(filteredRegistrations, 'registrations', [
         { key: 'id', label: 'ID' },
-        { key: 'full_name', label: 'Name' },
-        { key: 'email', label: 'Email' },
-        { key: 'phone', label: 'Phone' },
-        { key: 'event_title', label: 'Event' },
-        { key: 'company', label: 'Company' },
-        { key: 'address', label: 'Address' },
-        { key: 'dietary_restrictions', label: 'Dietary Restrictions' },
-        { key: 'comments', label: 'Comments' },
-        { key: 'registration_date', label: 'Registration Date' }
+        { key: 'event_name', label: 'Event' },
+        { key: 'team_type', label: 'Team Type' },
+        { key: 'team_size', label: 'Team Size' },
+        { key: 'participant1_name', label: 'P1 Name' },
+        { key: 'participant1_email', label: 'P1 Email' },
+        { key: 'participant1_phone', label: 'P1 Phone' },
+        { key: 'participant1_institution_type', label: 'P1 Institution Type' },
+        { key: 'participant1_nirma_institute', label: 'P1 Nirma Institute' },
+        { key: 'participant1_external_institution', label: 'P1 External Institution' },
+        { key: 'participant2_name', label: 'P2 Name' },
+        { key: 'participant2_email', label: 'P2 Email' },
+        { key: 'participant2_phone', label: 'P2 Phone' },
+        { key: 'participant2_institution_type', label: 'P2 Institution Type' },
+        { key: 'participant2_nirma_institute', label: 'P2 Nirma Institute' },
+        { key: 'participant2_external_institution', label: 'P2 External Institution' },
+        { key: 'participant3_name', label: 'P3 Name' },
+        { key: 'participant3_email', label: 'P3 Email' },
+        { key: 'participant3_phone', label: 'P3 Phone' },
+        { key: 'participant3_institution_type', label: 'P3 Institution Type' },
+        { key: 'participant3_nirma_institute', label: 'P3 Nirma Institute' },
+        { key: 'participant3_external_institution', label: 'P3 External Institution' },
+        { key: 'created_at', label: 'Registration Date' }
     ]);
 });
 

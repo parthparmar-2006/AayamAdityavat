@@ -1,22 +1,29 @@
-# EventHub - Premium Event Management Platform
+# Aayam - IMNU Business & Management Fest
 
-A stunning, holographic-themed event management website with admin panel, featuring cyberpunk aesthetics, neon glows, and iridescent effects.
+A stunning, crystalline-themed event management website for Aayam, IMNU's premier Business & Management Fest, featuring dark aesthetics, neon accents, and premium effects.
 
 ## 🎨 Design Features
 
-- **Holographic UI**: Iridescent gradients, neon glows, and metallic shine effects
-- **Cyberpunk Theme**: Dark backgrounds with vibrant pink, purple, and cyan accents
-- **Smooth Animations**: Shimmer effects, gradient shifts, and prismatic lighting
+- **Crystalline UI**: Dark theme with golden accents and glass effects
+- **Premium Theme**: Dark backgrounds with vibrant gold and warm accents
+- **Smooth Animations**: Reveal effects, staggered animations, and premium transitions
 - **Responsive Design**: Works perfectly on all devices
 - **Premium Effects**: Glass morphism, backdrop blur, and custom scrollbars
 
 ## 🚀 Features
 
+### Events
+- **Dalal Street** - Stock market simulation (Team of 3)
+- **Boardroom Crisis** - Corporate crisis simulation (Individual)
+- **Brewed Perspectives** - Intellectual debate (Individual)
+- **Paksh-Vipaksh** - Duo-debate competition (Team of 2)
+- **Battle of the Bids** - Cricket auction (Team of 3)
+
 ### Public Site
-- ✨ Beautiful holographic landing page
-- 📅 Event listings with neon card effects
-- 📝 Event registration with real-time validation
-- 💬 Contact form with iridescent styling
+- ✨ Beautiful crystalline landing page
+- 📅 Event listings with premium card effects
+- 📝 Dynamic registration forms for teams and individuals
+- 💬 Contact form with institutional styling
 - 🔔 Animated notifications
 
 ### Admin Panel
@@ -32,7 +39,7 @@ A stunning, holographic-themed event management website with admin panel, featur
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
 - **Database**: Supabase (PostgreSQL)
-- **Styling**: Custom CSS with holographic effects
+- **Styling**: Custom CSS with crystalline effects
 - **Icons**: Bootstrap Icons (inline SVG)
 
 ## 🛠️ Setup Instructions

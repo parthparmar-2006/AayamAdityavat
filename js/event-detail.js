@@ -1,128 +1,117 @@
 // ===================================
 // EVENT DETAIL PAGE JAVASCRIPT
-// Deep Space & Neon Glass - Premium Interactions
+// Aayam - IMNU Business & Management Fest
 // ===================================
 
-// Event data - In production, this would come from a backend/API
+// Event data for Aayam events
 const eventsData = {
     1: {
-        title: "Tech Innovation Summit 2026",
-        category: "Technology",
-        date: "March 15-17, 2026",
-        location: "Silicon Valley, CA",
-        capacity: "500 Attendees",
-        price: "$299",
-        description: "Join us for an incredible journey into the future of technology at the Tech Innovation Summit 2026. This three-day conference brings together visionaries, innovators, and industry leaders to explore cutting-edge advancements in AI, machine learning, blockchain, and emerging technologies.",
-        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920",
+        title: "Dalal Street",
+        category: "Finance",
+        tagline: "Fortes Fortuna Adiuvat",
+        teamSize: 3,
+        teamType: "team",
+        description: "Enter the nerve-wracking trading arena! Here, the bulls run wild, bears take a strike and every move can make or break your portfolio.\n\nPresenting Dalal Street, a one-of-a-kind event that simulates the dynamic world of stock markets.\n\nParticipants step in as investors and brokers, making strategic decisions, managing portfolios, and navigating market fluctuations. Test your financial acumen and decision-making skills in the face of this high-octane competition.\n\nIn the end, only the team with the sharpest instincts, smartest investments and the highest net worth in their portfolio will rise victorious in this battleground.",
+        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1920",
         highlights: [
-            "Keynote speeches from industry leaders and tech pioneers",
-            "Interactive workshops and hands-on masterclasses",
-            "Networking sessions with professionals and innovators",
-            "Product demonstrations and technology exhibitions",
-            "Panel discussions on emerging trends and future tech"
+            "Participation will be done in teams",
+            "Each group will receive an initial investment portfolio",
+            "Trading will take place in multiple rounds",
+            "Official news and updates will be shared by the organisers in each round"
         ],
-        schedule: [
-            { time: "Day 1 - 9:00 AM", title: "Opening Ceremony & Keynote", description: "Welcome address and keynote speech on AI innovations" },
-            { time: "Day 1 - 2:00 PM", title: "Workshop Sessions", description: "Hands-on workshops on various tech topics" },
-            { time: "Day 2 - 10:00 AM", title: "Panel Discussions", description: "Expert panels on blockchain and Web3" },
-            { time: "Day 2 - 4:00 PM", title: "Product Showcase", description: "Latest tech products and innovations" },
-            { time: "Day 3 - 9:00 AM", title: "Networking Sessions", description: "Connect with industry professionals" }
+        rules: [
+            "Participation will be done in teams",
+            "Each group will receive an initial investment portfolio",
+            "Trading will take place in multiple rounds",
+            "Official news and updates will be shared by the organisers in each round"
         ]
     },
     2: {
-        title: "Summer Beats Music Festival",
-        category: "Music",
-        date: "June 20-22, 2026",
-        location: "Miami Beach, FL",
-        capacity: "10,000 Attendees",
-        price: "$199",
-        description: "Experience three days of non-stop music featuring world-renowned DJs, live bands, and emerging artists in a stunning beachfront paradise. Summer Beats brings together the best in electronic, pop, and indie music.",
-        image: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1920",
+        title: "Boardroom Crisis",
+        category: "Strategy",
+        tagline: "Chanakya Called. He Approves.",
+        teamSize: 1,
+        teamType: "individual",
+        description: "Ever wondered what it is like to have the fate of millions of dollars resting on your single decision? Boardroom Crisis will make you the epicentre of several such high stakes corporate decisions.\n\nSeated as the board members of a company allotted by the organisers, participants will face a series of relentless crises. Each crisis is capable of causing great harm to the company's reputation.\n\nChallenges presented may be ethical, operational, strategic or a threat to reputation. The concept won't reward panic and the victory here means more than just giving solutions. The solutions proposed must not just be bold and innovative but also logical, feasible and grounded in the real-world.",
+        image: "https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=1920",
         highlights: [
-            "50+ international and local artists performing",
-            "Multiple stages with diverse music genres",
-            "Beach parties and sunset sessions",
-            "VIP lounge areas and exclusive meet & greets",
-            "Food trucks and artisan vendors"
+            "Face high-stakes corporate decisions",
+            "Handle ethical, operational, and strategic crises",
+            "Solutions must be bold, innovative, and feasible",
+            "Performance evaluated by the chairperson"
         ],
-        schedule: [
-            { time: "Day 1 - 4:00 PM", title: "Festival Opening", description: "Gates open with DJ warm-up sets" },
-            { time: "Day 1 - 8:00 PM", title: "Main Stage Headliners", description: "Top international acts perform" },
-            { time: "Day 2 - 2:00 PM", title: "Beach Stage Sessions", description: "Acoustic and chill performances" },
-            { time: "Day 2 - 10:00 PM", title: "Electronic Stage", description: "EDM and house music all night" },
-            { time: "Day 3 - 6:00 PM", title: "Festival Finale", description: "Grand closing with fireworks" }
+        rules: [
+            "The company would be allotted by the organisers before the event",
+            "Performance will be evaluated by the chairperson",
+            "The boardroom will be executed within the time limits specified during the event",
+            "The decision made by the panel will be final and binding"
         ]
     },
     3: {
-        title: "Gourmet Food & Wine Expo",
-        category: "Culinary",
-        date: "April 10-12, 2026",
-        location: "New York, NY",
-        capacity: "2,000 Attendees",
-        price: "$349",
-        description: "Savor exquisite cuisines from master chefs worldwide, paired with premium wines and culinary masterclasses. The ultimate experience for food enthusiasts and wine connoisseurs.",
-        image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1920",
+        title: "Brewed Perspectives",
+        category: "Debate",
+        tagline: "Espresso Your Mind",
+        teamSize: 1,
+        teamType: "individual",
+        description: "Love intellectual conversations over a cup of hot coffee? Brewed Perspective brings you just that but even more intellectually charged.\n\nA rigorous debate where participants exchange bold ideas while sipping a relaxing cup of coffee.\n\nParticipants will have discussion on pressing social issues, challenging dominant narratives and fresh view points. Sounds like your cup of coffee? Come be part of the conversation.\n\nThis event celebrates clarity of thought, bold ideas and courage to question. Participants whose views demonstrate the greatest depth, originality, and impact will be crowned winners.",
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920",
         highlights: [
-            "Tastings from 100+ restaurants and wineries",
-            "Cooking demonstrations by celebrity chefs",
-            "Wine pairing masterclasses",
-            "Artisan food marketplace",
-            "Exclusive chef meet and greets"
+            "Intellectually charged debates over coffee",
+            "Discussions on pressing social issues",
+            "Challenge dominant narratives with fresh viewpoints",
+            "Celebrate clarity of thought and bold ideas"
         ],
-        schedule: [
-            { time: "Day 1 - 11:00 AM", title: "Grand Opening Tasting", description: "Welcome champagne and appetizers" },
-            { time: "Day 1 - 3:00 PM", title: "Chef Demonstrations", description: "Live cooking shows and techniques" },
-            { time: "Day 2 - 1:00 PM", title: "Wine Masterclass", description: "Expert-led wine tasting sessions" },
-            { time: "Day 2 - 6:00 PM", title: "Gala Dinner", description: "Multi-course dinner by renowned chefs" },
-            { time: "Day 3 - 10:00 AM", title: "Brunch & Closing", description: "Final tastings and farewell brunch" }
+        rules: [
+            "The event is individual based participation",
+            "Discussions will take place in a moderated debate format",
+            "Evaluation will focus on originality of views, clarity of argument and critical thinking",
+            "Respectful discourse is mandatory throughout the event",
+            "Decisions made by judges shall be final and binding"
         ]
     },
     4: {
-        title: "Contemporary Art Showcase",
-        category: "Art",
-        date: "May 5-8, 2026",
-        location: "Paris, France",
-        capacity: "1,500 Attendees",
-        price: "$179",
-        description: "Immerse yourself in stunning contemporary artworks from emerging and established artists across diverse mediums. Experience the intersection of traditional and digital art.",
-        image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1920",
+        title: "Paksh–Vipaksh",
+        category: "Debate",
+        tagline: "Duo-Debate Competition",
+        teamSize: 2,
+        teamType: "team",
+        description: "Paksh–Vipaksh is a duo-debate competition that challenges participants to go beyond conventional argumentation by combining structured debating with strategic decision-making.\n\nThe event tests not only articulation and logical clarity, but also adaptability, teamwork, and the ability to think under pressure.\n\nThe competition unfolds through multiple progressive rounds, beginning with a traditional debate format that emphasizes clear arguments, effective rebuttals, and cohesive team coordination. As the event advances, participants are introduced to an innovative game-theory-based format inspired by \"Split & Steal\", where strategic reasoning, ethical judgment, and decision-making play a decisive role alongside communication skills.\n\nWhat sets Paksh–Vipaksh apart is its focus on both intellect and strategy, rewarding teams that can balance persuasion with rational choice.",
+        image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1920",
         highlights: [
-            "150+ contemporary artists featured",
-            "Interactive digital art installations",
-            "Artist talks and panel discussions",
-            "Live art creation performances",
-            "Exclusive art auction and sales"
+            "Combines structured debating with strategic decision-making",
+            "Tests articulation, logical clarity, and adaptability",
+            "Features game-theory-based \"Split & Steal\" format",
+            "Rewards both intellect and strategic thinking"
         ],
-        schedule: [
-            { time: "Day 1 - 10:00 AM", title: "Exhibition Opening", description: "First viewing of all artworks" },
-            { time: "Day 1 - 4:00 PM", title: "Artist Talks", description: "Meet the artists behind the works" },
-            { time: "Day 2 - 2:00 PM", title: "Workshop Sessions", description: "Hands-on art creation workshops" },
-            { time: "Day 3 - 11:00 AM", title: "Panel Discussion", description: "Future of contemporary art" },
-            { time: "Day 4 - 3:00 PM", title: "Closing Auction", description: "Exclusive artwork auction event" }
+        rules: [
+            "Each debate will consist of teams of two participants",
+            "Teams must strictly argue their assigned stance, irrespective of personal opinion",
+            "The competition will proceed through elimination-based rounds",
+            "Evaluation will be based on argument quality, rebuttals, strategic reasoning, teamwork, and articulation",
+            "Any form of personal attack, disrespectful language, or disruptive behaviour will result in disqualification",
+            "The decision of the judges will be final and binding"
         ]
     },
     5: {
-        title: "Global Business Leaders Summit",
-        category: "Business",
-        date: "July 8-10, 2026",
-        location: "Singapore",
-        capacity: "1,000 Attendees",
-        price: "$599",
-        description: "Connect with industry titans, explore market trends, and discover strategies to elevate your business to new heights. The premier gathering for business leaders and entrepreneurs.",
-        image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1920",
+        title: "Battle of the Bids",
+        category: "Sports",
+        tagline: "Think. Bid. Triumph.",
+        teamSize: 3,
+        teamType: "team",
+        description: "Aayam brings you the ultimate Cricket Auction experience called Battle of the Bids!\n\nParticipants kick-off the event with Round 1, cricket themed quiz where knowledge and quick thinking brings you the competitive edge to qualify for Round 2.\n\nAdvance to Round 2, and stakes rise. This is where strategy takes the centre. Bid smart, manage your budget wisely and assemble your dream squad in a thrilling, high-pressure auction that tests both instinct and planning.\n\nSounds exciting, right? Experience it in Aayam. In Battle of the Bids, every bid can change the game.",
+        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1920",
         highlights: [
-            "50+ keynote speakers and industry experts",
-            "Strategic workshops and case studies",
-            "One-on-one mentoring sessions",
-            "Startup pitch competition",
-            "Exclusive networking gala dinner"
+            "Two-round cricket auction experience",
+            "Round 1: Cricket-themed quiz for screening",
+            "Round 2: High-pressure auction to build your dream squad",
+            "Test your knowledge, strategy, and bidding skills"
         ],
-        schedule: [
-            { time: "Day 1 - 9:00 AM", title: "Summit Inauguration", description: "Welcome and opening keynote" },
-            { time: "Day 1 - 2:00 PM", title: "Strategy Workshops", description: "Business growth strategies" },
-            { time: "Day 2 - 10:00 AM", title: "Panel Discussions", description: "Market trends and insights" },
-            { time: "Day 2 - 7:00 PM", title: "Networking Gala", description: "Premium networking dinner" },
-            { time: "Day 3 - 9:00 AM", title: "Startup Pitch", description: "Competition and awards ceremony" }
+        rules: [
+            "The event consists of two rounds, with round 1 being the screening round",
+            "Only shortlisted teams from round 1 will qualify for round 2",
+            "Participants are expected to adhere strictly to the instructions communicated by the organisers during the event",
+            "Any form of misconduct or violation of event rules may result in disqualification",
+            "The decisions of the organising committee regarding results shall be final and binding"
         ]
     }
 };
@@ -144,16 +133,26 @@ function loadEventData() {
     }
     
     // Update page title
-    document.title = `${event.title} - EventHub`;
+    document.title = `${event.title} - Aayam`;
     
     // Update hero section
     document.getElementById('event-category').textContent = event.category;
     document.getElementById('event-title').textContent = event.title;
-    document.getElementById('event-date').textContent = event.date;
-    document.getElementById('event-location').textContent = event.location;
+    
+    // Update tagline with icon
+    const taglineEl = document.getElementById('event-tagline');
+    taglineEl.querySelector('.tagline-text').textContent = event.tagline;
+    
+    // Update team size with appropriate icon
+    const teamSizeEl = document.getElementById('event-team-size');
+    const teamText = event.teamType === 'individual' ? 'Individual Participation' : `Team of ${event.teamSize}`;
+    const teamIcon = event.teamType === 'individual' 
+        ? `<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>`
+        : `<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>`;
+    teamSizeEl.innerHTML = teamIcon + `<span class="team-text">${teamText}</span>`;
     
     // Update details section
-    document.getElementById('event-full-description').textContent = event.description;
+    document.getElementById('event-full-description').innerHTML = event.description.replace(/\n\n/g, '</p><p>');
     
     // Update highlights
     const highlightsList = document.getElementById('event-highlights');
@@ -161,26 +160,122 @@ function loadEventData() {
         `<li>${highlight}</li>`
     ).join('');
     
-    // Update schedule
+    // Update schedule/rules section
     const scheduleTimeline = document.getElementById('event-schedule');
-    scheduleTimeline.innerHTML = event.schedule.map(item => `
+    const scheduleCard = document.querySelector('.event-schedule-card h2');
+    if (scheduleCard) {
+        scheduleCard.textContent = 'Rules & Regulations';
+    }
+    scheduleTimeline.innerHTML = event.rules.map((rule, index) => `
         <div class="schedule-item">
-            <div class="schedule-time">${item.time}</div>
+            <div class="schedule-time">Rule ${index + 1}</div>
             <div class="schedule-content">
-                <h4>${item.title}</h4>
-                <p>${item.description}</p>
+                <p>${rule}</p>
             </div>
         </div>
     `).join('');
     
     // Update sidebar
-    document.getElementById('sidebar-date').textContent = event.date;
-    document.getElementById('sidebar-location').textContent = event.location;
-    document.getElementById('sidebar-capacity').textContent = event.capacity;
-    document.getElementById('sidebar-price').textContent = event.price;
+    document.getElementById('sidebar-location').textContent = 'Nirma University, Ahmedabad';
+    document.getElementById('sidebar-capacity').textContent = event.teamType === 'individual' ? 'Individual' : `Team of ${event.teamSize}`;
+    document.getElementById('sidebar-price').textContent = 'Free';
+    
+    // Setup registration form based on team size
+    setupRegistrationForm(event.teamSize, event.teamType);
     
     // Initialize staggered animations after content loads
     initStaggeredAnimations();
+}
+
+// Setup registration form based on team size
+function setupRegistrationForm(teamSize, teamType) {
+    const teamContainer = document.getElementById('team-registration-container');
+    const teamSizeInfo = document.getElementById('team-size-info');
+    const participant2Section = document.getElementById('participant-2-section');
+    const participant3Section = document.getElementById('participant-3-section');
+    const teamLeaderBadge = document.querySelector('.team-leader-badge');
+    
+    if (teamType === 'individual') {
+        // Individual event - hide team sections
+        if (teamContainer) teamContainer.style.display = 'none';
+        if (participant2Section) participant2Section.style.display = 'none';
+        if (participant3Section) participant3Section.style.display = 'none';
+        if (teamLeaderBadge) teamLeaderBadge.style.display = 'none';
+        
+        // Update participant 1 heading
+        const participant1Heading = document.querySelector('#participant-1-section .participant-heading');
+        if (participant1Heading) {
+            participant1Heading.innerHTML = 'Participant Details';
+        }
+    } else {
+        // Team event
+        if (teamContainer) teamContainer.style.display = 'block';
+        if (teamSizeInfo) teamSizeInfo.textContent = `Team Registration (${teamSize} Members)`;
+        
+        if (teamSize >= 2 && participant2Section) {
+            participant2Section.style.display = 'block';
+            // Make fields required
+            participant2Section.querySelectorAll('input, select').forEach(field => {
+                if (field.name.includes('Name') || field.name.includes('Email') || field.name.includes('Phone') || field.name.includes('InstitutionType')) {
+                    field.required = true;
+                }
+            });
+        }
+        
+        if (teamSize >= 3 && participant3Section) {
+            participant3Section.style.display = 'block';
+            // Make fields required
+            participant3Section.querySelectorAll('input, select').forEach(field => {
+                if (field.name.includes('Name') || field.name.includes('Email') || field.name.includes('Phone') || field.name.includes('InstitutionType')) {
+                    field.required = true;
+                }
+            });
+        }
+    }
+    
+    // Setup institution type handlers for all participants
+    setupInstitutionTypeHandlers();
+}
+
+// Setup institution type change handlers
+function setupInstitutionTypeHandlers() {
+    for (let i = 1; i <= 3; i++) {
+        const institutionTypeSelect = document.getElementById(`participant-${i}-institution-type`);
+        const nirmaGroup = document.getElementById(`participant-${i}-nirma-group`);
+        const externalGroup = document.getElementById(`participant-${i}-external-group`);
+        const emailHint = document.getElementById(`participant-${i}-email-hint`);
+        const emailInput = document.getElementById(`participant-${i}-email`);
+        const nirmaSelect = document.getElementById(`participant-${i}-nirma-institute`);
+        const externalInput = document.getElementById(`participant-${i}-external-institution`);
+        
+        if (institutionTypeSelect) {
+            institutionTypeSelect.addEventListener('change', function() {
+                if (this.value === 'nirma') {
+                    if (nirmaGroup) nirmaGroup.style.display = 'block';
+                    if (externalGroup) externalGroup.style.display = 'none';
+                    if (emailHint) emailHint.style.display = 'block';
+                    if (nirmaSelect) nirmaSelect.required = true;
+                    if (externalInput) externalInput.required = false;
+                    // Update email placeholder
+                    if (emailInput) emailInput.placeholder = 'yourname@nirmauni.ac.in';
+                } else if (this.value === 'external') {
+                    if (nirmaGroup) nirmaGroup.style.display = 'none';
+                    if (externalGroup) externalGroup.style.display = 'block';
+                    if (emailHint) emailHint.style.display = 'none';
+                    if (nirmaSelect) nirmaSelect.required = false;
+                    if (externalInput) externalInput.required = true;
+                    // Update email placeholder
+                    if (emailInput) emailInput.placeholder = 'email@example.com';
+                } else {
+                    if (nirmaGroup) nirmaGroup.style.display = 'none';
+                    if (externalGroup) externalGroup.style.display = 'none';
+                    if (emailHint) emailHint.style.display = 'none';
+                    if (nirmaSelect) nirmaSelect.required = false;
+                    if (externalInput) externalInput.required = false;
+                }
+            });
+        }
+    }
 }
 
 // Staggered reveal animations for page elements

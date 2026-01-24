@@ -61,33 +61,73 @@ async function saveRegistration(registrationData) {
         await waitForSupabase();
         if (!supabaseClient) throw new Error('Supabase not initialized');
         
-        // Check if email already registered for this event
-        const { data: existingReg, error: checkError } = await supabaseClient
-            .from('event_registrations')
-            .select('id')
-            .eq('event_id', registrationData.eventId)
-            .eq('email', registrationData.email)
-            .single();
+        // Build participant data for all 3 possible participants
+        const p1 = registrationData.participants[0] || {};
+        const p2 = registrationData.participants[1] || null;
+        const p3 = registrationData.participants[2] || null;
+        
+        // Check if any participant email is already registered for this event
+        const emailsToCheck = registrationData.participants.map(p => p.email.toLowerCase());
+        
+        const { data: existingRegs, error: checkError } = await supabaseClient
+            .from('registrations')
+            .select('participant1_email, participant2_email, participant3_email')
+            .eq('event_id', registrationData.eventId);
 
-        if (existingReg) {
-            throw new Error('This email is already registered for this event.');
+        if (!checkError && existingRegs) {
+            const existingEmails = new Set();
+            existingRegs.forEach(reg => {
+                if (reg.participant1_email) existingEmails.add(reg.participant1_email.toLowerCase());
+                if (reg.participant2_email) existingEmails.add(reg.participant2_email.toLowerCase());
+                if (reg.participant3_email) existingEmails.add(reg.participant3_email.toLowerCase());
+            });
+            
+            for (const email of emailsToCheck) {
+                if (existingEmails.has(email)) {
+                    throw new Error(`Email ${email} is already registered for this event.`);
+                }
+            }
         }
 
         // Insert new registration
+        const insertData = {
+            event_id: parseInt(registrationData.eventId),
+            event_name: registrationData.eventTitle,
+            team_type: registrationData.teamType,
+            team_size: registrationData.teamSize,
+            
+            // Participant 1 (Team Leader)
+            participant1_name: p1.name,
+            participant1_institution_type: p1.institutionType,
+            participant1_nirma_institute: p1.institutionType === 'nirma' ? p1.institution : null,
+            participant1_external_institution: p1.institutionType === 'external' ? p1.institution : null,
+            participant1_email: p1.email,
+            participant1_phone: p1.phone
+        };
+        
+        // Add Participant 2 if exists
+        if (p2) {
+            insertData.participant2_name = p2.name;
+            insertData.participant2_institution_type = p2.institutionType;
+            insertData.participant2_nirma_institute = p2.institutionType === 'nirma' ? p2.institution : null;
+            insertData.participant2_external_institution = p2.institutionType === 'external' ? p2.institution : null;
+            insertData.participant2_email = p2.email;
+            insertData.participant2_phone = p2.phone;
+        }
+        
+        // Add Participant 3 if exists
+        if (p3) {
+            insertData.participant3_name = p3.name;
+            insertData.participant3_institution_type = p3.institutionType;
+            insertData.participant3_nirma_institute = p3.institutionType === 'nirma' ? p3.institution : null;
+            insertData.participant3_external_institution = p3.institutionType === 'external' ? p3.institution : null;
+            insertData.participant3_email = p3.email;
+            insertData.participant3_phone = p3.phone;
+        }
+
         const { data, error } = await supabaseClient
-            .from('event_registrations')
-            .insert([{
-                event_id: registrationData.eventId,
-                event_title: registrationData.eventTitle,
-                full_name: registrationData.fullName,
-                email: registrationData.email,
-                phone: registrationData.phone,
-                company: registrationData.company,
-                address: registrationData.address,
-                dietary_restrictions: registrationData.dietary,
-                comments: registrationData.comments,
-                registration_date: new Date().toISOString()
-            }])
+            .from('registrations')
+            .insert([insertData])
             .select();
 
         if (error) throw error;
@@ -140,16 +180,16 @@ async function fetchRegistrations(filters = {}) {
         if (!supabaseClient) throw new Error('Supabase not initialized');
         
         let query = supabaseClient
-            .from('event_registrations')
+            .from('registrations')
             .select('*')
-            .order('registration_date', { ascending: false });
+            .order('created_at', { ascending: false });
 
         // Apply filters
         if (filters.eventId) {
             query = query.eq('event_id', filters.eventId);
         }
         if (filters.searchTerm) {
-            query = query.or(`full_name.ilike.%${filters.searchTerm}%,email.ilike.%${filters.searchTerm}%,company.ilike.%${filters.searchTerm}%`);
+            query = query.or(`participant1_name.ilike.%${filters.searchTerm}%,participant1_email.ilike.%${filters.searchTerm}%,participant2_name.ilike.%${filters.searchTerm}%,participant2_email.ilike.%${filters.searchTerm}%`);
         }
         if (filters.startDate) {
             query = query.gte('registration_date', filters.startDate);
@@ -204,8 +244,8 @@ async function getRegistrationStats() {
         if (!supabaseClient) throw new Error('Supabase not initialized');
         
         const { data, error } = await supabaseClient
-            .from('event_registrations')
-            .select('event_id, event_title');
+            .from('registrations')
+            .select('event_id, event_name');
 
         if (error) throw error;
 
@@ -214,7 +254,7 @@ async function getRegistrationStats() {
             if (!acc[reg.event_id]) {
                 acc[reg.event_id] = {
                     eventId: reg.event_id,
-                    eventTitle: reg.event_title,
+                    eventTitle: reg.event_name,
                     count: 0
                 };
             }
@@ -237,7 +277,7 @@ async function deleteRegistration(id) {
         if (!supabaseClient) throw new Error('Supabase not initialized');
         
         const { error } = await supabaseClient
-            .from('event_registrations')
+            .from('registrations')
             .delete()
             .eq('id', id);
 

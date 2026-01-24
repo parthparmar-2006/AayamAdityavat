@@ -89,15 +89,15 @@
     color: var(--text-muted);
 }
 
-.event-hero-meta span::before {
-    content: '◇';
-    margin-right: var(--spacing-sm);
-    color: var(--primary-color);
+.event-hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
 }
 
-.event-hero-meta span:first-child::before {
-    content: '';
-    margin: 0;
+.event-hero-meta svg {
+    flex-shrink: 0;
+    color: var(--primary-color);
 }
 
 /* ===================================
@@ -678,3 +678,133 @@
         font-size: 0.8125rem;
     }
 }
+
+/* ===================================
+   PARTICIPANT REGISTRATION FORM STYLES
+   =================================== */
+
+.team-info-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-medium);
+}
+
+.team-info-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.team-info-header p {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.participant-section {
+    background: rgba(38, 38, 38, 0.3);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.participant-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), transparent);
+    border-radius: 12px 12px 0 0;
+}
+
+.participant-heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.team-leader-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    background: rgba(255, 199, 0, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 199, 0, 0.3);
+}
+
+.form-group select {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-medium);
+    color: var(--text-primary);
+    font-size: 1rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 8px;
+    height: 48px;
+    appearance: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1);
+}
+
+.form-group select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: var(--spacing-sm);
+}
+
+.email-hint {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: 0.8125rem;
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+.nirma-institute-group,
+.external-institution-group {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments for participant sections */
+@media (max-width: 768px) {
+    .participant-section {
+        padding: var(--spacing-md);
+    }
+    
+    .participant-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+}
+
